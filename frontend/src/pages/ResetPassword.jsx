@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import api from "../api/axios.js";
+import AuthShell from "../components/AuthShell.jsx";
 
 const ResetPassword = () => {
   const { token } = useParams();
@@ -37,62 +38,58 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-dark px-4">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-8 w-full max-w-md"
-      >
-        <h2 className="text-2xl font-bold text-white mb-1">
-          Set a new password
-        </h2>
-        <p className="text-slate-400 mb-6 text-sm">
-          Choose a new password for your account.
-        </p>
-
+    <AuthShell
+      title="Set New Password"
+      subtitle="Enter a new password for your account"
+      footer={
+        <Link to="/login" className="text-primary hover:underline">
+          Back to login
+        </Link>
+      }
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
         {success ? (
-          <p className="text-primary text-sm bg-primary/10 p-3 rounded-lg">
-            Password updated! Redirecting you to login...
-          </p>
+          <div className="text-emerald-400 text-xs font-semibold bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/10 leading-relaxed">
+            Password updated successfully! Redirecting you to login...
+          </div>
         ) : (
           <>
             {error && (
-              <p className="text-red-400 text-sm mb-4 bg-red-500/10 p-2 rounded">
+              <div className="text-red-400 text-xs font-semibold bg-red-500/10 p-3 rounded-xl border border-red-500/10">
                 {error}
-              </p>
+              </div>
             )}
-            <input
-              type="password"
-              placeholder="New password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="input-field w-full mb-4 px-4 py-3 rounded-lg"
-              required
-            />
-            <input
-              type="password"
-              placeholder="Confirm new password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="input-field w-full mb-6 px-4 py-3 rounded-lg"
-              required
-            />
+            <div>
+              <input
+                type="password"
+                placeholder="New Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="input-field w-full"
+                required
+              />
+            </div>
+            <div>
+              <input
+                type="password"
+                placeholder="Confirm New Password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="input-field w-full"
+                required
+              />
+            </div>
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3 rounded-lg disabled:opacity-50"
+              className="btn-primary w-full py-3 mt-2"
             >
               {loading ? "Updating..." : "Update Password"}
             </button>
           </>
         )}
-
-        <p className="text-slate-400 text-sm mt-6 text-center">
-          <Link to="/login" className="text-primary hover:underline">
-            Back to login
-          </Link>
-        </p>
       </form>
-    </div>
+    </AuthShell>
   );
 };
 

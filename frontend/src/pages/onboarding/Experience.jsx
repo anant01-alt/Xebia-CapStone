@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/axios.js";
-import OnboardingProgress from "../../components/OnboardingProgress.jsx";
+import OnboardingShell from "../../components/OnboardingShell.jsx";
 
 const experienceOptions = [
   { value: "beginner", label: "Beginner", desc: "New to structured training" },
@@ -14,7 +14,6 @@ const goalOptions = [
   { value: "build_muscle", label: "Build Muscle" },
   { value: "get_stronger", label: "Get Stronger" },
   { value: "all", label: "A Bit of Everything" },
-  { value: "other", label: "Other" },
 ];
 
 const Experience = () => {
@@ -29,63 +28,64 @@ const Experience = () => {
   };
 
   return (
-    <div className="min-h-screen bg-dark flex flex-col items-center justify-center px-4 py-10">
-      <OnboardingProgress step={3} />
-      <h2 className="text-3xl font-bold text-white mb-8 text-center">
-        Your experience & goal
-      </h2>
-
-      <div className="w-full max-w-lg mb-8">
-        <p className="text-slate-400 text-sm mb-3">
-          What's your experience level?
-        </p>
-        <div className="flex flex-col gap-3">
-          {experienceOptions.map((opt) => (
-            <button
-              key={opt.value}
-              onClick={() => setExperienceLevel(opt.value)}
-              className={`text-left px-5 py-4 rounded-xl border-2 transition ${
-                experienceLevel === opt.value
-                  ? "border-primary bg-primary/20"
-                  : "border-white/20 bg-white/5 hover:border-white/40"
-              }`}
-            >
-              <p className="text-white font-semibold">{opt.label}</p>
-              <p className="text-slate-400 text-sm">{opt.desc}</p>
-            </button>
-          ))}
+    <OnboardingShell
+      step={3}
+      title="Goals & Experience"
+      description="Calibrate plan targets based on your history and aspirations."
+    >
+      <div className="space-y-6">
+        <div>
+          <p className="text-zinc-450 text-[10px] font-bold uppercase tracking-wider mb-2.5">
+            What's your experience level?
+          </p>
+          <div className="flex flex-col gap-2">
+            {experienceOptions.map((opt) => (
+              <button
+                key={opt.value}
+                onClick={() => setExperienceLevel(opt.value)}
+                className={`text-left px-4 py-3.5 rounded-xl border transition-all duration-150 ${
+                  experienceLevel === opt.value
+                    ? "border-blue-500 bg-blue-500/10"
+                    : "border-zinc-800 bg-zinc-900/20 hover:border-zinc-700/60"
+                }`}
+              >
+                <p className="text-sm font-bold text-white">{opt.label}</p>
+                <p className="text-xs text-zinc-400 mt-0.5">{opt.desc}</p>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="w-full max-w-lg mb-10">
-        <p className="text-slate-400 text-sm mb-3">
-          What are you working towards?
-        </p>
-        <div className="grid grid-cols-2 gap-3">
-          {goalOptions.map((opt) => (
-            <button
-              key={opt.value}
-              onClick={() => setGoal(opt.value)}
-              className={`px-4 py-3 rounded-xl border-2 text-sm font-medium transition ${
-                goal === opt.value
-                  ? "border-primary bg-primary/20 text-white"
-                  : "border-white/20 bg-white/5 text-slate-300 hover:border-white/40"
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+        <div>
+          <p className="text-zinc-450 text-[10px] font-bold uppercase tracking-wider mb-2.5">
+            What is your primary fitness goal?
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {goalOptions.map((opt) => (
+              <button
+                key={opt.value}
+                onClick={() => setGoal(opt.value)}
+                className={`px-4 py-3 rounded-xl border text-xs font-bold transition-all duration-150 ${
+                  goal === opt.value
+                    ? "border-blue-500 bg-blue-500/10 text-white"
+                    : "border-zinc-800 bg-zinc-900/20 text-zinc-400 hover:border-zinc-700/60 hover:text-white"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <button
-        onClick={handleContinue}
-        disabled={!experienceLevel || !goal}
-        className="bg-primary hover:bg-primary-dark disabled:opacity-40 text-white font-semibold px-10 py-3 rounded-full transition"
-      >
-        Continue
-      </button>
-    </div>
+        <button
+          onClick={handleContinue}
+          disabled={!experienceLevel || !goal}
+          className="btn-primary w-full py-3 mt-4"
+        >
+          Continue
+        </button>
+      </div>
+    </OnboardingShell>
   );
 };
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/axios.js";
-import OnboardingProgress from "../../components/OnboardingProgress.jsx";
+import OnboardingShell from "../../components/OnboardingShell.jsx";
 
 const Gender = () => {
   const [gender, setGender] = useState(null);
@@ -14,21 +14,20 @@ const Gender = () => {
   };
 
   return (
-    <div className="min-h-screen bg-dark flex flex-col items-center justify-center px-4">
-      <OnboardingProgress step={1} />
-      <h2 className="text-3xl font-bold text-white mb-8">
-        Which gender are you?
-      </h2>
-
-      <div className="flex gap-6 mb-10">
+    <OnboardingShell
+      step={1}
+      title="Select Gender"
+      description="We use this to establish standard baseline physiological calculation indices."
+    >
+      <div className="flex gap-4 mb-8">
         {["male", "female"].map((g) => (
           <button
             key={g}
             onClick={() => setGender(g)}
-            className={`px-10 py-6 rounded-2xl border-2 text-white text-lg capitalize transition ${
+            className={`flex-1 py-4 rounded-xl border transition-all duration-150 font-bold text-sm tracking-wider uppercase ${
               gender === g
-                ? "border-primary bg-primary/20"
-                : "border-white/20 bg-white/5 hover:border-white/40"
+                ? "border-blue-500 bg-blue-500/10 text-white shadow-sm"
+                : "border-zinc-800 bg-zinc-900/20 text-zinc-400 hover:border-zinc-700/60 hover:text-white"
             }`}
           >
             {g}
@@ -39,11 +38,11 @@ const Gender = () => {
       <button
         onClick={handleContinue}
         disabled={!gender}
-        className="bg-primary hover:bg-primary-dark disabled:opacity-40 text-white font-semibold px-10 py-3 rounded-full transition"
+        className="btn-primary w-full py-3"
       >
         Continue
       </button>
-    </div>
+    </OnboardingShell>
   );
 };
 

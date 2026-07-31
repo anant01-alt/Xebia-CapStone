@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/axios.js";
 import { useAuth } from "../context/AuthContext.jsx";
-import { LogoMark } from "../components/AppIcons.jsx";
+import AuthShell from "../components/AuthShell.jsx";
 
 const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -30,47 +30,49 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-dark px-4">
-      <Link to="/" className="mb-6 flex flex-col items-center gap-3">
-        <LogoMark className="w-14 h-14" />
-        <span className="text-xl font-semibold uppercase tracking-[0.24em] text-white">
-          AI <span className="text-primary">Fit</span>
+    <AuthShell
+      title="Welcome Back"
+      subtitle="Log in to access your Forge AI blueprint"
+      footer={
+        <span>
+          Don't have an account?{" "}
+          <Link to="/signup" className="text-primary hover:underline">
+            Sign up
+          </Link>
         </span>
-      </Link>
-
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-8 w-full max-w-md"
-      >
-        <h2 className="text-2xl font-bold text-white mb-1">Welcome back</h2>
-        <p className="text-slate-400 mb-6 text-sm">Log in to continue your plan</p>
-
+      }
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <p className="text-red-400 text-sm mb-4 bg-red-500/10 p-2 rounded">
+          <div className="text-red-400 text-xs font-semibold bg-red-500/10 p-3 rounded-xl border border-red-500/10">
             {error}
-          </p>
+          </div>
         )}
 
-        <input
-          name="email"
-          type="email"
-          placeholder="Email"
-          value={form.email}
-          onChange={handleChange}
-          className="input-field w-full mb-4 px-4 py-3 rounded-lg"
-          required
-        />
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
-          value={form.password}
-          onChange={handleChange}
-          className="input-field w-full mb-2 px-4 py-3 rounded-lg"
-          required
-        />
-        <p className="text-right mb-6">
-          <Link to="/forgot-password" className="text-primary text-sm hover:underline">
+        <div>
+          <input
+            name="email"
+            type="email"
+            placeholder="Email Address"
+            value={form.email}
+            onChange={handleChange}
+            className="input-field w-full"
+            required
+          />
+        </div>
+        <div>
+          <input
+            name="password"
+            type="password"
+            placeholder="Password"
+            value={form.password}
+            onChange={handleChange}
+            className="input-field w-full"
+            required
+          />
+        </div>
+        <p className="text-right">
+          <Link to="/forgot-password" style={{ color: "var(--app-primary)" }} className="text-xs hover:underline">
             Forgot password?
           </Link>
         </p>
@@ -78,19 +80,12 @@ const Login = () => {
         <button
           type="submit"
           disabled={loading}
-          className="btn-primary w-full py-3 rounded-lg disabled:opacity-50"
+          className="btn-primary w-full py-3"
         >
           {loading ? "Logging in..." : "Log In"}
         </button>
-
-        <p className="text-slate-400 text-sm mt-6 text-center">
-          Don't have an account?{" "}
-          <Link to="/signup" className="text-primary hover:underline">
-            Sign up
-          </Link>
-        </p>
       </form>
-    </div>
+    </AuthShell>
   );
 };
 

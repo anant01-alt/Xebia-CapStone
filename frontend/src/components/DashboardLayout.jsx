@@ -20,7 +20,7 @@ const DashboardLayout = ({ children }) => {
 
       <main
         className={`min-h-screen transition-[margin] duration-300 ${
-          collapsed ? "lg:ml-24" : "lg:ml-72"
+          collapsed ? "lg:ml-20" : "lg:ml-64"
         }`}
         onClick={(event) => {
           const toggleTarget = event.target.closest("[data-sidebar-toggle='true']");

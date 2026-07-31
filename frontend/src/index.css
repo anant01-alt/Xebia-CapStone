@@ -1,54 +1,4 @@
-/* Cabinet Grotesk - self-hosted, licensed free for commercial + personal use (Fontshare/ITF).
-   One family name across weights so Tailwind's font-weight utilities (font-medium,
-   font-semibold, font-bold, etc.) automatically pick the matching weight file. */
-@font-face {
-  font-family: "Cabinet Grotesk";
-  src: url("/fonts/CabinetGrotesk-Light.woff2") format("woff2"),
-       url("/fonts/CabinetGrotesk-Light.woff") format("woff");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cabinet Grotesk";
-  src: url("/fonts/CabinetGrotesk-Regular.woff2") format("woff2"),
-       url("/fonts/CabinetGrotesk-Regular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cabinet Grotesk";
-  src: url("/fonts/CabinetGrotesk-Medium.woff2") format("woff2"),
-       url("/fonts/CabinetGrotesk-Medium.woff") format("woff");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cabinet Grotesk";
-  src: url("/fonts/CabinetGrotesk-Bold.woff2") format("woff2"),
-       url("/fonts/CabinetGrotesk-Bold.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cabinet Grotesk";
-  src: url("/fonts/CabinetGrotesk-Extrabold.woff2") format("woff2"),
-       url("/fonts/CabinetGrotesk-Extrabold.woff") format("woff");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cabinet Grotesk";
-  src: url("/fonts/CabinetGrotesk-Black.woff2") format("woff2"),
-       url("/fonts/CabinetGrotesk-Black.woff") format("woff");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -56,19 +6,23 @@
 
 :root {
   color-scheme: dark;
-  --app-bg: #1c1c1e;
-  --app-card: #2c2c2e;
-  --app-card-soft: #232325;
-  --app-sidebar: #141416;
-  --app-hover: #3a3a3c;
-  --app-border: #48484a;
-  --app-text: #ffffff;
-  --app-text-secondary: #aeaeb2;
-  --app-text-muted: #8e8e93;
-  --app-primary: #69c978;
-  --app-primary-dark: #56b866;
-  --app-primary-light: #a8e6b1;
-  --app-primary-soft: rgba(105, 201, 120, 0.16);
+  --app-bg: #09090B;
+  --app-card: #18181B;
+  --app-card-soft: #202024;
+  --app-sidebar: #09090B;
+  --app-hover: rgba(255, 255, 255, 0.05);
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-text: #F4F4F5;
+  --app-text-secondary: #A1A1AA;
+  --app-text-muted: #52525B;
+  --app-primary: #3B82F6;
+  --app-primary-dark: #2563EB;
+  --app-primary-light: #60A5FA;
+  --app-primary-soft: rgba(59, 130, 246, 0.1);
+  --app-accent: #10B981;
+  --app-accent-dark: #059669;
+  --app-accent-light: #34D399;
+  --app-accent-soft: rgba(16, 185, 129, 0.1);
 }
 
 html {
@@ -78,11 +32,13 @@ html {
 
 body {
   min-height: 100vh;
-  font-family: "Cabinet Grotesk", "Times New Roman", Times, serif;
-  background:
-    radial-gradient(circle at top, rgba(105, 201, 120, 0.1), transparent 28%),
-    linear-gradient(180deg, #202022 0%, var(--app-bg) 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: 
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.06), transparent 45%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.04), transparent 45%),
+    #09090B;
   color: var(--app-text);
+  overflow-x: hidden;
 }
 
 body,
@@ -90,7 +46,7 @@ button,
 input,
 select,
 textarea {
-  font-family: "Cabinet Grotesk", "Times New Roman", Times, serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 h1,
@@ -99,21 +55,23 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Cabinet Grotesk", "Times New Roman", Times, serif;
-  font-weight: 400;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  tracking: -0.02em;
 }
 
 ::selection {
-  background: rgba(105, 201, 120, 0.28);
+  background: rgba(59, 130, 246, 0.25);
   color: var(--app-text);
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--app-sidebar);
+  background: var(--app-bg);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -130,43 +88,65 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 select option {
-  background: var(--app-sidebar);
+  background: var(--app-card);
   color: var(--app-text);
 }
 
 @layer components {
   .bg-app-page {
-    background:
-      radial-gradient(circle at top, rgba(105, 201, 120, 0.08), transparent 24%),
-      linear-gradient(180deg, #202022 0%, var(--app-bg) 100%);
+    background: 
+      radial-gradient(circle at top left, rgba(59, 130, 246, 0.05), transparent 40%),
+      radial-gradient(circle at top right, rgba(16, 185, 129, 0.03), transparent 40%),
+      var(--app-bg);
   }
 
   .interactive-card {
-    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
-    border-color: rgba(72, 72, 74, 0.8);
+    @apply transition-all duration-300 hover:-translate-y-1 rounded-2xl border;
+    border-color: var(--app-border);
+    background: rgba(24, 24, 27, 0.7);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .interactive-card:hover {
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(59, 130, 246, 0.05);
   }
 
   .quote-banner {
-    @apply transition-all duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-2xl;
+    @apply transition-all duration-300 hover:scale-[1.01] rounded-2xl border p-6;
+    background: linear-gradient(135deg, rgba(24, 24, 27, 0.8), rgba(9, 9, 11, 0.8));
+    border-color: var(--app-border);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-2xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
-    background: linear-gradient(135deg, var(--app-primary-light), var(--app-primary));
-    color: var(--app-sidebar);
-    box-shadow: 0 16px 36px rgba(105, 201, 120, 0.18);
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark));
+    color: #ffffff;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.25);
   }
 
-  .btn-primary:hover {
-    transform: translateY(-4px);
-    background: linear-gradient(135deg, var(--app-primary-light), var(--app-primary-dark));
-    box-shadow: 0 20px 40px rgba(105, 201, 120, 0.22);
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(59, 130, 246, 0.35);
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    background: linear-gradient(135deg, var(--app-accent), var(--app-accent-dark));
+    color: #ffffff;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(16, 185, 129, 0.35);
   }
 
   .input-field {
-    @apply rounded-2xl border outline-none transition-all duration-200;
-    border-color: rgba(72, 72, 74, 0.9);
-    background: rgba(44, 44, 46, 0.9);
+    @apply rounded-xl border outline-none transition-all duration-200 px-4 py-2.5 text-sm;
+    border-color: var(--app-border);
+    background: rgba(24, 24, 27, 0.8);
     color: var(--app-text);
   }
 
@@ -174,93 +154,75 @@ select option {
     color: var(--app-text-muted);
   }
 
-  .input-field:hover,
-  .input-field-light:hover {
-    transform: translateY(-2px);
-    border-color: rgba(105, 201, 120, 0.45);
-    background: rgba(58, 58, 60, 0.88);
+  .input-field:hover {
+    border-color: rgba(255, 255, 255, 0.15);
   }
 
-  .input-field:focus,
-  .input-field-light:focus {
+  .input-field:focus {
     border-color: var(--app-primary);
-    box-shadow: 0 0 0 4px rgba(105, 201, 120, 0.14);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
   }
 
   .card-light {
-    @apply rounded-[21px] border transition-all duration-300 hover:-translate-y-1;
+    @apply rounded-2xl border transition-all duration-300;
     border-color: var(--app-border);
-    background: linear-gradient(180deg, rgba(44, 44, 46, 0.98) 0%, rgba(36, 36, 38, 0.98) 100%);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.26);
-    overflow: hidden;
-  }
-
-  .card-light:hover {
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
+    background: rgba(24, 24, 27, 0.7);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
   }
 
   .input-field-light {
-    @apply rounded-2xl border outline-none transition-all duration-200;
-    border-color: rgba(72, 72, 74, 0.95);
-    background: rgba(28, 28, 30, 0.95);
-    color: var(--app-text);
-  }
-
-  .input-field-light::placeholder {
-    color: var(--app-text-muted);
+    @apply input-field;
   }
 
   .pill-light {
-    @apply inline-flex items-center rounded-2xl border px-4 py-2 text-sm font-medium transition-all duration-200 hover:-translate-y-1;
+    @apply inline-flex items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition-all duration-200 cursor-pointer;
   }
 
   .pill-light-selected {
-    border-color: rgba(105, 201, 120, 0.45);
-    background: rgba(105, 201, 120, 0.16);
-    color: var(--app-text);
-    box-shadow: 0 12px 28px rgba(105, 201, 120, 0.12);
+    border-color: var(--app-primary);
+    background: var(--app-primary-soft);
+    color: #ffffff;
   }
 
   .pill-light-unselected {
     border-color: var(--app-border);
-    background: rgba(44, 44, 46, 0.94);
+    background: rgba(24, 24, 27, 0.6);
     color: var(--app-text-secondary);
   }
 
   .pill-light-unselected:hover {
     color: var(--app-text);
     background: var(--app-hover);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
   }
 
   .app-icon-button {
-    @apply inline-flex h-12 w-12 items-center justify-center rounded-2xl border transition-all duration-200 hover:-translate-y-1;
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-200;
     border-color: var(--app-border);
-    background: rgba(44, 44, 46, 0.95);
+    background: rgba(24, 24, 27, 0.8);
     color: var(--app-text-secondary);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
   }
 
   .app-icon-button:hover {
     background: var(--app-hover);
     color: var(--app-text);
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.24);
+    border-color: rgba(255, 255, 255, 0.15);
   }
 
   .app-date-chip {
-    @apply inline-flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-1;
+    @apply inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all duration-200;
     border-color: var(--app-border);
-    background: rgba(44, 44, 46, 0.95);
+    background: rgba(24, 24, 27, 0.8);
     color: var(--app-text-secondary);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
   }
 
   .app-date-chip:hover {
-    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.22);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: var(--app-text);
   }
 
   .sidebar-link {
-    @apply flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-all duration-200;
+    @apply flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200;
   }
 
   .sidebar-link-idle {
@@ -268,25 +230,26 @@ select option {
   }
 
   .sidebar-link-idle:hover {
-    transform: translateY(-4px);
     background: var(--app-hover);
     color: var(--app-text);
   }
 
   .sidebar-link-active {
-    background: rgba(105, 201, 120, 0.16);
-    color: var(--app-text);
-    box-shadow: inset 0 0 0 1px rgba(105, 201, 120, 0.18);
+    background: var(--app-primary-soft);
+    color: var(--app-primary);
+    border-left: 2px solid var(--app-primary);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .sidebar-link-icon {
-    @apply flex h-10 w-10 items-center justify-center rounded-2xl;
-    background: rgba(255, 255, 255, 0.04);
+    @apply flex h-9 w-9 items-center justify-center rounded-lg;
+    background: rgba(255, 255, 255, 0.03);
   }
 
   .app-section-title {
     color: var(--app-text);
-    @apply text-lg font-medium tracking-tight;
+    @apply text-xl font-semibold tracking-tight;
   }
 
   .app-section-subtitle {
@@ -296,26 +259,23 @@ select option {
 
   .app-stat-card {
     @apply card-light p-5;
-    overflow-wrap: anywhere;
   }
 
   .app-stat-icon {
-    @apply flex h-12 w-12 items-center justify-center rounded-2xl;
+    @apply flex h-10 w-10 items-center justify-center rounded-lg;
     background: var(--app-primary-soft);
     color: var(--app-primary);
   }
 
   .app-subtle-panel {
-    @apply rounded-3xl border transition-all duration-200 hover:-translate-y-1;
-    border-color: rgba(72, 72, 74, 0.9);
-    background: rgba(35, 35, 37, 0.92);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
-    overflow-wrap: anywhere;
+    @apply rounded-2xl border transition-all duration-200 p-5;
+    border-color: var(--app-border);
+    background: rgba(24, 24, 27, 0.5);
   }
 
   .app-subtle-panel:hover {
-    background: rgba(58, 58, 60, 0.92);
-    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2);
+    background: rgba(24, 24, 27, 0.8);
+    border-color: rgba(255, 255, 255, 0.15);
   }
 
   .app-grid-panel {
@@ -323,44 +283,40 @@ select option {
   }
 
   .app-progress-track {
-    @apply h-2.5 rounded-full;
+    @apply h-2 rounded-full overflow-hidden;
     background: var(--app-hover);
   }
 
   .app-progress-fill {
-    @apply h-full rounded-full bg-primary;
+    @apply h-full rounded-full transition-all duration-500 ease-out;
   }
 
   .app-list-row {
-    @apply flex items-center justify-between gap-4 rounded-3xl border px-4 py-4 transition-all duration-200 hover:-translate-y-1;
-    border-color: rgba(72, 72, 74, 0.9);
-    background: rgba(35, 35, 37, 0.95);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
-    overflow-wrap: anywhere;
+    @apply flex items-center justify-between gap-4 rounded-xl border px-4 py-3.5 transition-all duration-200;
+    border-color: var(--app-border);
+    background: rgba(24, 24, 27, 0.6);
   }
 
   .app-list-row:hover {
-    background: rgba(58, 58, 60, 0.94);
-    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+    background: rgba(24, 24, 27, 0.9);
+    border-color: rgba(255, 255, 255, 0.12);
   }
 
   .app-tag {
-    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
-    background: rgba(105, 201, 120, 0.16);
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    background: var(--app-primary-soft);
     color: var(--app-primary);
   }
 
   .app-info-tile {
-    @apply rounded-3xl border px-4 py-4 transition-all duration-200 hover:-translate-y-1;
-    border-color: rgba(72, 72, 74, 0.9);
-    background: rgba(35, 35, 37, 0.95);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
-    overflow-wrap: anywhere;
+    @apply rounded-xl border p-4 transition-all duration-200;
+    border-color: var(--app-border);
+    background: rgba(24, 24, 27, 0.6);
   }
 
   .app-info-tile:hover {
-    background: rgba(58, 58, 60, 0.9);
-    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+    background: rgba(24, 24, 27, 0.9);
+    border-color: rgba(255, 255, 255, 0.12);
   }
 
   .typing-caret {
@@ -369,7 +325,7 @@ select option {
   }
 
   .hero-gradient-text {
-    background-image: linear-gradient(90deg, var(--app-text), var(--app-primary-light), var(--app-primary));
+    background-image: linear-gradient(90deg, #ffffff, var(--app-primary-light), var(--app-primary));
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -377,13 +333,13 @@ select option {
   }
 
   .glow-blob {
-    @apply pointer-events-none absolute rounded-full blur-3xl;
+    @apply pointer-events-none absolute rounded-full blur-3xl opacity-20;
   }
 
   .eyebrow-badge {
-    @apply inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.28em] backdrop-blur-sm;
-    border-color: rgba(255, 255, 255, 0.08);
-    background: rgba(20, 20, 22, 0.56);
+    @apply inline-flex items-center gap-2 rounded-full border px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] backdrop-blur-sm;
+    border-color: var(--app-border);
+    background: rgba(24, 24, 27, 0.5);
     color: var(--app-text-secondary);
   }
 }
@@ -400,7 +356,7 @@ select option {
   }
 
   .bg-slate-50\/80 {
-    background-color: rgba(44, 44, 46, 0.8) !important;
+    background-color: rgba(24, 24, 27, 0.8) !important;
   }
 
   .bg-slate-950 {
@@ -415,7 +371,7 @@ select option {
   }
 
   .border-slate-200\/80 {
-    border-color: rgba(72, 72, 74, 0.8) !important;
+    border-color: var(--app-border) !important;
   }
 
   .text-slate-950,
@@ -438,7 +394,7 @@ select option {
   }
 
   .text-slate-300\/80 {
-    color: rgba(174, 174, 178, 0.82) !important;
+    color: rgba(161, 161, 170, 0.8) !important;
   }
 
   .bg-blue-50,
@@ -446,7 +402,7 @@ select option {
   .bg-orange-50,
   .bg-emerald-50,
   .bg-amber-50 {
-    background-color: rgba(105, 201, 120, 0.16) !important;
+    background-color: var(--app-primary-soft) !important;
   }
 
   .text-blue-700,

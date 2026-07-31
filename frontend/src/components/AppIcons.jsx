@@ -15,13 +15,20 @@ const IconWrap = ({ children, className = "w-5 h-5" }) => (
 
 export const LogoMark = ({ className = "w-10 h-10" }) => (
   <div
-    className={`overflow-hidden rounded-full border border-white/10 bg-dark-surface shadow-[0_18px_40px_rgba(0,0,0,0.32)] ${className}`}
+    className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 shadow-[0_4px_16px_rgba(59,130,246,0.3)] ${className}`}
   >
-    <img
-      src="/images/ai-fit-logo.png"
-      alt="AI FIT logo"
-      className="h-full w-full object-cover"
-    />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="w-1/2 h-1/2 text-white"
+    >
+      <path d="M12 2L2 7l10 5 10-5-10-5Z" />
+      <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+    </svg>
   </div>
 );
 

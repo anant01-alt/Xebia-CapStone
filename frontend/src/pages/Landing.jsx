@@ -1,13 +1,16 @@
 import { Link } from "react-router-dom";
-import {
-  SparkleIcon,
-  ShieldIcon,
-  MealIcon,
-  ChartIcon,
-  SyncIcon,
-  HomeGymIcon,
-  LogoMark,
-} from "../components/AppIcons.jsx";
+import { motion } from "framer-motion";
+import { 
+  Sparkles, 
+  ShieldCheck, 
+  Apple, 
+  TrendingUp, 
+  RefreshCw, 
+  Dumbbell,
+  ArrowRight,
+  Sparkle
+} from "lucide-react";
+import { LogoMark } from "../components/AppIcons.jsx";
 
 const scrollTo = (id) => {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -15,37 +18,37 @@ const scrollTo = (id) => {
 
 const features = [
   {
-    Icon: SparkleIcon,
+    Icon: Sparkles,
     title: "AI-Generated Plans",
     desc: "A full workout and meal plan shaped around your goals, experience level, and real schedule.",
     img: "/images/pushups-duo.jpg",
   },
   {
-    Icon: ShieldIcon,
+    Icon: ShieldCheck,
     title: "Injury-Aware Training",
     desc: "Tell us about pain or limitations once, and the generated plan will work around them.",
     img: "/images/dumbbell-overhead.jpg",
   },
   {
-    Icon: MealIcon,
+    Icon: Apple,
     title: "Meals That Match Your Goal",
     desc: "Calories and macros adapt to fat loss, muscle gain, or general fitness without a generic template.",
     img: "/images/healthy-bowl.jpg",
   },
   {
-    Icon: ChartIcon,
+    Icon: TrendingUp,
     title: "Real Progress Stats",
     desc: "Log workouts, water, weight, and meal adherence, then see those changes reflected in the charts.",
     img: "/images/boxing-wrap.jpg",
   },
   {
-    Icon: SyncIcon,
+    Icon: RefreshCw,
     title: "Adapts With You",
     desc: "Update your details and weekly availability, then regenerate a plan that reflects your current life.",
     img: "/images/bicep-curl.jpg",
   },
   {
-    Icon: HomeGymIcon,
+    Icon: Dumbbell,
     title: "Gym or Home",
     desc: "Whether you train with full equipment or minimal space, the plan is built for your setup.",
     img: "/images/fitness-still-life.jpg",
@@ -60,51 +63,57 @@ const QuoteBanner = ({
   from,
   to,
   eyebrow,
-  eyebrowClass = "text-primary/90",
+  eyebrowClass = "text-primary",
   quote,
   size = "text-2xl md:text-3xl",
   maxW = "max-w-2xl",
 }) => (
-  <section
-    className="quote-banner px-6 py-24"
+  <motion.section
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8 }}
+    className="quote-banner px-6 py-24 my-8 mx-auto max-w-6xl interactive-card relative overflow-hidden"
     style={{
       backgroundImage: `${overlay(from, to)}, url('${img}')`,
       backgroundSize: "cover",
       backgroundPosition: "center",
     }}
   >
-    <div className={`mx-auto ${maxW} text-center`}>
+    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-transparent to-emerald-500/5 pointer-events-none" />
+    <div className={`mx-auto ${maxW} text-center relative z-10`}>
       {eyebrow ? (
         <p
-          className={`mb-3 text-xs font-semibold uppercase tracking-[0.32em] ${eyebrowClass}`}
+          className={`mb-4 text-xs font-bold uppercase tracking-[0.3em] ${eyebrowClass}`}
         >
           {eyebrow}
         </p>
       ) : null}
-      <p className={`${size} font-semibold italic leading-snug text-white`}>
+      <p className={`${size} font-medium italic leading-relaxed text-zinc-100`}>
         {quote}
       </p>
     </div>
-  </section>
+  </motion.section>
 );
 
 const Landing = () => {
   return (
-    <div className="min-h-screen bg-dark text-white">
-      <nav className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-dark-surface/80 backdrop-blur-md">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 selection:bg-blue-500/30 selection:text-white">
+      {/* Floating Header */}
+      <nav className="fixed left-0 right-0 top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/70 backdrop-blur-lg">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <button
             type="button"
             onClick={() => scrollTo("home")}
-            className="flex items-center gap-3 text-left"
+            className="flex items-center gap-3 text-left transition hover:opacity-90"
           >
-            <LogoMark className="h-11 w-11 shrink-0" />
+            <LogoMark className="h-10 w-10 shrink-0" />
             <div>
-              <p className="text-lg font-semibold uppercase tracking-[0.22em] text-white">
-                AI FIT
+              <p className="text-base font-bold tracking-[0.15em] text-white">
+                FORGE AI
               </p>
-              <p className="text-xs font-medium tracking-[0.18em] text-slate-300/80">
-                Fitness &amp; Nutrition
+              <p className="text-[10px] font-semibold tracking-[0.1em] text-zinc-400 uppercase">
+                AI Fitness Coach
               </p>
             </div>
           </button>
@@ -112,195 +121,226 @@ const Landing = () => {
           <div className="hidden items-center gap-8 md:flex">
             <button
               onClick={() => scrollTo("home")}
-              className="text-sm font-semibold text-slate-200 transition hover:text-primary"
+              className="text-sm font-medium text-zinc-300 transition hover:text-white"
             >
               Home
             </button>
             <button
               onClick={() => scrollTo("features")}
-              className="text-sm font-semibold text-slate-200 transition hover:text-primary"
+              className="text-sm font-medium text-zinc-300 transition hover:text-white"
             >
               Features
             </button>
             <button
               onClick={() => scrollTo("about")}
-              className="text-sm font-semibold text-slate-200 transition hover:text-primary"
+              className="text-sm font-medium text-zinc-300 transition hover:text-white"
             >
               About
             </button>
           </div>
 
-          <Link to="/login" className="btn-primary px-5 py-2 text-sm">
+          <Link to="/login" className="btn-primary px-5 py-2 text-sm bg-gradient-to-r from-blue-600 to-blue-700">
             Login
           </Link>
         </div>
       </nav>
 
+      {/* Hero Section */}
       <section
         id="home"
         className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-24 text-center"
         style={{
-          backgroundImage: `${overlay(0.6, 0.9)}, url('/images/hero-barn-gym.jpg')`,
+          backgroundImage: `${overlay(0.75, 0.95)}, url('/images/hero-barn-gym.jpg')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="glow-blob -left-24 top-16 h-72 w-72 bg-primary/25 animate-floatSlow" />
-        <div className="glow-blob -right-16 bottom-24 h-80 w-80 bg-accent/20 animate-floatSlower" />
+        {/* Glow Spheres */}
+        <div className="glow-blob -left-24 top-24 h-72 w-72 bg-blue-600/10 animate-floatSlow" />
+        <div className="glow-blob -right-16 bottom-24 h-80 w-80 bg-emerald-500/10 animate-floatSlower" />
 
-        <div className="relative mx-auto max-w-4xl animate-revealUp">
-          <span className="eyebrow-badge">
+        <div className="relative mx-auto max-w-4xl z-10 flex flex-col items-center">
+          <motion.span 
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="eyebrow-badge inline-flex items-center gap-2"
+          >
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-pulseDot rounded-full bg-primary" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
             </span>
-            Smart fitness planning
-          </span>
+            <span className="text-[10px] text-zinc-400 font-semibold uppercase tracking-wider">
+              Forge your peak physique
+            </span>
+          </motion.span>
 
-          <h2 className="mt-7 text-4xl font-semibold leading-tight text-white md:text-6xl">
-            Your Personal <span className="hero-gradient-text animate-gradientPan">AI Coach</span>
-            <br className="hidden md:block" /> for Fitness &amp; Nutrition
-          </h2>
-
-          <p
-            className="mx-auto mt-6 max-w-2xl text-lg font-medium text-slate-300 animate-revealUp"
-            style={{ animationDelay: "0.15s" }}
+          <motion.h2 
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mt-6 text-4xl font-extrabold tracking-tight leading-[1.1] text-white md:text-7xl max-w-3xl"
           >
-            Plans, meals, and weekly scheduling that respond to your goals, your busy weeks, and the progress you actually log.
-          </p>
+            Your Personal <span className="hero-gradient-text bg-gradient-to-r from-blue-500 via-blue-400 to-emerald-400 bg-clip-text text-transparent">AI Coach</span>
+            <br /> for Fitness &amp; Nutrition
+          </motion.h2>
 
-          <div
-            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row animate-revealUp"
-            style={{ animationDelay: "0.3s" }}
+          <motion.p
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="mx-auto mt-6 max-w-2xl text-base md:text-lg font-normal text-zinc-400 leading-relaxed"
           >
-            <Link to="/signup" className="btn-primary px-8 py-3 text-lg">
-              Start Your Journey
+            Forge AI turns your profile, goals, injuries, and busy calendar into structured, dynamic workout + meal plans generated by Google Gemini.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row w-full sm:w-auto"
+          >
+            <Link to="/signup" className="btn-primary px-8 py-3.5 text-base w-full sm:w-auto bg-gradient-to-r from-blue-600 to-blue-700 flex items-center justify-center gap-2">
+              Start Redefining Yourself <ArrowRight className="w-4 h-4" />
             </Link>
             <button
               type="button"
               onClick={() => scrollTo("features")}
-              className="rounded-2xl border border-white/15 bg-white/5 px-8 py-3 text-lg font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:bg-white/10"
+              className="rounded-xl border border-zinc-800 bg-zinc-900/50 px-8 py-3.5 text-base font-semibold text-zinc-300 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-950 w-full sm:w-auto hover:text-white"
             >
               Explore Features
             </button>
-          </div>
+          </motion.div>
 
-          <p
-            className="mt-14 text-sm font-medium text-slate-500 animate-fadeIn"
-            style={{ animationDelay: "0.6s" }}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6 }}
+            className="mt-16 text-xs font-semibold text-zinc-650 uppercase tracking-[0.2em]"
           >
-            Scroll to explore
-          </p>
+            Scroll to discover
+          </motion.p>
         </div>
       </section>
 
+      {/* Quote Banner 1 */}
       <QuoteBanner
         img="/images/kettlebell-silhouette.jpg"
-        from={0.5}
-        to={0.85}
-        eyebrow="Workout Motivation"
-        quote='"Discipline is choosing between what you want now and what you want most."'
+        from={0.65}
+        to={0.9}
+        eyebrow="Forge Consistency"
+        quote='"Discipline is choosing between what you want now and what you want most. True strength is forged in the struggle."'
       />
 
-      <section id="features" className="mx-auto max-w-6xl px-6 py-28">
-        <div className="mb-16 text-center">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.32em] text-primary">
-            Features
-          </p>
-          <h3 className="text-3xl font-semibold text-white md:text-4xl">
+      {/* Features Section */}
+      <section id="features" className="mx-auto max-w-6xl px-6 py-28 relative">
+        <div className="mb-20 text-center relative z-10">
+          <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-900/40 backdrop-blur-sm mb-4">
+            <Sparkle className="w-3.5 h-3.5 text-blue-500" />
+            <span className="text-[10px] font-bold text-blue-500 uppercase tracking-widest">Features</span>
+          </div>
+          <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
             Everything you need, built by AI
           </h3>
-          <p className="mx-auto mt-4 max-w-xl text-sm font-medium text-slate-400">
-            Plan, meals, tracking, and scheduling all shaped around one profile.
+          <p className="mx-auto mt-4 max-w-xl text-sm text-zinc-400">
+            A cohesive fitness journey with workout and nutrition plans engineered for your constraints.
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 relative z-10">
           {features.map(({ Icon, title, desc, img }) => (
-            <div
+            <motion.div
               key={title}
-              className="interactive-card group overflow-hidden rounded-[21px] border border-white/10 bg-dark-card"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="interactive-card group overflow-hidden border border-zinc-800/80 bg-zinc-900/20 backdrop-blur-sm"
             >
               <div
-                className="h-36 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                style={{ backgroundImage: `${overlay(0.25, 0.82)}, url('${img}')` }}
+                className="h-40 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{ backgroundImage: `${overlay(0.35, 0.95)}, url('${img}')` }}
               />
               <div className="p-6">
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+                <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h4 className="mb-2 text-lg font-semibold text-white">{title}</h4>
-                <p className="text-sm font-medium leading-relaxed text-slate-400">{desc}</p>
+                <h4 className="mb-2.5 text-base font-bold text-white group-hover:text-blue-400 transition-colors duration-200">{title}</h4>
+                <p className="text-sm font-medium leading-relaxed text-zinc-400">{desc}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
+      {/* Quote Banner 2 */}
       <QuoteBanner
         img="/images/healthy-bowl.jpg"
-        from={0.55}
-        to={0.85}
-        eyebrow="Nutrition Motivation"
-        eyebrowClass="text-accent-light"
-        quote='"Every meal is a chance to nourish the body you are building."'
+        from={0.65}
+        to={0.9}
+        eyebrow="Fuel Your Machine"
+        eyebrowClass="text-emerald-400"
+        quote='"Every meal is a chance to nourish the body you are building. Forge your energy, clean and consistent."'
       />
 
-      <QuoteBanner
-        img="/images/worry-less-run-more.jpg"
-        from={0.32}
-        to={0.78}
-        quote="Keep moving. Your future self is already proud of you."
-        size="text-xl md:text-2xl"
-        maxW="max-w-lg"
-      />
-
-      <section
+      {/* About Section */}
+      <motion.section
         id="about"
-        className="relative border-t border-white/5 px-6 py-28"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        className="relative border-t border-zinc-900 px-6 py-28 mx-auto max-w-6xl my-8 rounded-2xl overflow-hidden"
         style={{
-          backgroundImage: `${overlay(0.88, 0.94)}, url('/images/dont-give-up.jpg')`,
+          backgroundImage: `${overlay(0.85, 0.95)}, url('/images/dont-give-up.jpg')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.32em] text-primary">
-            About Us
-          </p>
-          <h3 className="mb-6 text-3xl font-semibold text-white md:text-4xl">
-            Why AI FIT exists
+        <div className="mx-auto max-w-3xl text-center relative z-10">
+          <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-900/40 backdrop-blur-sm mb-4">
+            <span className="text-[10px] font-bold text-blue-500 uppercase tracking-widest">About Forge</span>
+          </div>
+          <h3 className="mb-6 text-3xl md:text-4xl font-bold text-white tracking-tight">
+            Why FORGE AI exists
           </h3>
-          <p className="mb-4 font-medium leading-relaxed text-slate-300">
-            Generic workout plans and cookie-cutter meal templates do not account for your injuries, your schedule, or how your goals change over time. AI FIT was built to fix that by creating a coach that reads your profile and builds a plan around you.
+          <p className="mb-6 text-base leading-relaxed text-zinc-300">
+            Cookie-cutter workout plans and templates fail because they do not adjust to your physical constraints, busy schedule, or changing lifestyle. Forge AI was built to solve this by engineering a custom coach that listens to your profile and molds a unique plan around you.
           </p>
-          <p className="font-medium leading-relaxed text-slate-300">
-            Tell us who you are once. Update it whenever life changes. Get a fresh plan every time, backed by progress tracking that shows what is actually working.
+          <p className="text-base leading-relaxed text-zinc-300">
+            Tell us about your preferences once. Update details when life gets busy. Receive a newly generated plan instantly, backed by daily logs and progress charts.
           </p>
+        </div>
+      </motion.section>
+
+      {/* Call to Action Section */}
+      <section
+        className="px-6 py-28 text-center mx-auto max-w-6xl my-8 rounded-2xl relative overflow-hidden border border-zinc-850"
+        style={{
+          backgroundImage: `${overlay(0.8, 0.95)}, url('/images/be-fit-food.jpg')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-transparent to-emerald-500/5 pointer-events-none" />
+        <div className="relative z-10">
+          <h3 className="mb-6 text-3xl md:text-5xl font-extrabold text-white tracking-tight">
+            Ready to Forge Your Peak?
+          </h3>
+          <p className="mx-auto mb-10 max-w-md text-zinc-400 text-sm md:text-base">
+            No credit cards required. Instantly generate your first AI workout and nutrition regime today.
+          </p>
+          <Link to="/signup" className="btn-primary px-8 py-3.5 text-base bg-gradient-to-r from-blue-600 to-blue-700">
+            Get Started Free
+          </Link>
         </div>
       </section>
 
-      <section
-        className="px-6 py-24 text-center"
-        style={{
-          backgroundImage: `${overlay(0.76, 0.92)}, url('/images/be-fit-food.jpg')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <h3 className="mb-6 text-3xl font-semibold text-white md:text-4xl">
-          Ready to train with AI FIT?
-        </h3>
-        <Link to="/signup" className="btn-primary inline-flex px-8 py-3 text-lg">
-          Get Started Free
-        </Link>
-      </section>
-
-      <footer className="border-t border-white/5 bg-dark-surface py-8 text-center text-sm font-medium text-slate-500">
-        AI FIT built for your goals.
+      {/* Footer */}
+      <footer className="border-t border-zinc-900 bg-zinc-950 py-12 text-center text-xs font-semibold text-zinc-500 tracking-wider uppercase">
+        © {new Date().getFullYear()} FORGE AI — Engineered for Performance
       </footer>
     </div>
   );
 };
 
 export default Landing;
-

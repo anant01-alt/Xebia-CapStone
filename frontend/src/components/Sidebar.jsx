@@ -38,20 +38,20 @@ const Sidebar = () => {
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-white/10 bg-dark-surface text-white shadow-[0_24px_80px_rgba(0,0,0,0.38)] transition-all duration-300 ${
-        collapsed ? "w-24" : "w-72"
+      className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-zinc-800 bg-[#09090b]/90 backdrop-blur-md text-white shadow-[0_24px_80px_rgba(0,0,0,0.5)] transition-all duration-300 ${
+        collapsed ? "w-20" : "w-64"
       } ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
     >
       <div className="flex h-full flex-col">
-        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-6">
-          <LogoMark className="h-12 w-12 shrink-0" />
+        <div className="flex items-center gap-3 border-b border-zinc-900 px-5 py-6">
+          <LogoMark className="h-10 w-10 shrink-0" />
           {!collapsed ? (
             <div className="min-w-0">
-              <h1 className="truncate text-lg font-semibold uppercase tracking-[0.24em] text-white">
-                AI FIT
+              <h1 className="truncate text-base font-bold tracking-[0.15em] text-white">
+                FORGE AI
               </h1>
-              <p className="truncate text-sm text-slate-300/80">
-                Fitness &amp; Nutrition
+              <p className="truncate text-xs text-zinc-400">
+                AI Fitness Coach
               </p>
             </div>
           ) : null}
@@ -78,33 +78,33 @@ const Sidebar = () => {
           ))}
         </nav>
 
-        <div className="space-y-3 border-t border-white/10 px-4 py-4">
+        <div className="space-y-3 border-t border-zinc-900 px-4 py-4">
           {!collapsed ? (
             <button
               type="button"
               onClick={handleOpenProfile}
-              className="w-full rounded-3xl bg-white/5 px-4 py-4 text-left transition hover:bg-white/10"
+              className="w-full rounded-2xl bg-zinc-900/50 border border-zinc-850 hover:border-zinc-800 px-4 py-3.5 text-left transition duration-200 hover:bg-zinc-900"
             >
-              <p className="text-xs uppercase tracking-[0.24em] text-slate-500">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">
                 Account
               </p>
-              <div className="mt-3 flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/10 text-sm font-semibold">
+              <div className="mt-2.5 flex items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-zinc-850 text-xs font-semibold text-white">
                   {user?.avatar ? (
                     <img src={user.avatar} alt="Profile" className="h-full w-full object-cover" />
                   ) : (
-                    user?.name?.slice(0, 2)?.toUpperCase() || "AF"
+                    user?.name?.slice(0, 2)?.toUpperCase() || "FU"
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-white">
-                    {user?.name || "AI FIT User"}
+                  <p className="truncate text-xs font-semibold text-white">
+                    {user?.name || "Forge User"}
                   </p>
-                  <p className="truncate text-xs text-slate-300/80">
+                  <p className="truncate text-[10px] text-zinc-400">
                     {user?.email || "Signed in"}
                   </p>
                 </div>
-                <ChevronRightIcon className="h-4 w-4 text-slate-500" />
+                <ChevronRightIcon className="h-3.5 w-3.5 text-zinc-500" />
               </div>
             </button>
           ) : (
@@ -114,11 +114,11 @@ const Sidebar = () => {
               title="Profile"
               className="sidebar-link sidebar-link-idle w-full justify-center px-0"
             >
-              <span className="sidebar-link-icon overflow-hidden rounded-full">
+              <span className="sidebar-link-icon overflow-hidden rounded-xl border border-zinc-800">
                 {user?.avatar ? (
                   <img src={user.avatar} alt="Profile" className="h-full w-full object-cover" />
                 ) : (
-                  <DetailsIcon />
+                  <DetailsIcon className="w-4 h-4" />
                 )}
               </span>
             </button>
@@ -132,10 +132,10 @@ const Sidebar = () => {
               collapsed ? "justify-center px-0" : ""
             }`}
           >
-            <span className="sidebar-link-icon">
-              <LogoutIcon />
+            <span className="sidebar-link-icon border border-zinc-900 rounded-xl">
+              <LogoutIcon className="w-4 h-4" />
             </span>
-            {!collapsed ? <span>Log Out</span> : null}
+            {!collapsed ? <span className="text-xs font-medium">Log Out</span> : null}
           </button>
         </div>
       </div>

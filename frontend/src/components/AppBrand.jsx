@@ -5,7 +5,7 @@ const AppBrand = ({
   as: Component = "div",
   to,
   compact = false,
-  subtitle = "Fitness & Nutrition",
+  subtitle = "AI Fitness Coach",
   className = "",
   titleClassName = "",
   subtitleClassName = "",
@@ -18,12 +18,12 @@ const AppBrand = ({
       {!compact ? (
         <div className="min-w-0">
           <p
-            className={`truncate text-lg font-semibold uppercase tracking-[0.22em] text-[var(--app-text)] ${titleClassName}`.trim()}
+            className={`truncate text-lg font-bold tracking-[0.15em] text-[var(--app-text)] ${titleClassName}`.trim()}
           >
-            AI FIT
+            FORGE AI
           </p>
           <p
-            className={`truncate text-xs font-medium tracking-[0.18em] text-[var(--app-text-secondary)] ${subtitleClassName}`.trim()}
+            className={`truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--app-text-secondary)] ${subtitleClassName}`.trim()}
           >
             {subtitle}
           </p>

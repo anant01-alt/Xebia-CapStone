@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   Bar,
   BarChart,
@@ -9,16 +10,19 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { 
+  Flame, 
+  Dumbbell, 
+  Droplets, 
+  Zap, 
+  Check, 
+  Calendar, 
+  ArrowRight,
+  TrendingUp
+} from "lucide-react";
 import api from "../api/axios.js";
 import AppHeader from "../components/AppHeader.jsx";
 import DashboardLayout from "../components/DashboardLayout.jsx";
-import {
-  CheckIcon,
-  FlameIcon,
-  ProteinIcon,
-  StreakIcon,
-  WaterIcon,
-} from "../components/AppIcons.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import {
   formatDateLabel,
@@ -62,33 +66,42 @@ const buildLogLookups = (logs) => {
   return { byDateKey, latestByDayName };
 };
 
-const MetricCard = ({ icon, iconTone, label, value, helper }) => (
-  <div className="app-stat-card">
-    <div className="flex items-start justify-between gap-3">
+const MetricCard = ({ icon: Icon, iconTone, label, value, helper }) => (
+  <motion.div 
+    whileHover={{ y: -2 }}
+    transition={{ duration: 0.2 }}
+    className="app-stat-card border border-zinc-800 bg-zinc-900/30 backdrop-blur-md relative overflow-hidden"
+  >
+    <div className="absolute inset-0 bg-gradient-to-br from-white/[0.01] to-transparent pointer-events-none" />
+    <div className="flex items-start justify-between gap-3 relative z-10">
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-slate-600">{label}</p>
-        <p className="mt-3 break-words text-3xl font-semibold tracking-tight text-slate-950">
+        <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">{label}</p>
+        <p className="mt-2.5 break-words text-2xl font-bold tracking-tight text-white">
           {value}
         </p>
       </div>
-      <div className={`app-stat-icon ${iconTone}`}>{icon}</div>
+      <div className={`flex h-10 w-10 items-center justify-center rounded-xl border border-blue-500/10 ${iconTone}`}>
+        <Icon className="h-5 w-5" />
+      </div>
     </div>
-    <p className="mt-4 text-sm text-slate-600">{helper}</p>
-  </div>
+    <p className="mt-4 text-xs text-zinc-400 relative z-10">{helper}</p>
+  </motion.div>
 );
 
 const ReminderRow = ({ label, done, meta }) => (
-  <div className="flex items-center justify-between gap-4 rounded-2xl bg-slate-50 px-4 py-3">
+  <div className="flex items-center justify-between gap-4 rounded-xl border border-zinc-800/80 bg-zinc-900/30 px-4 py-3 transition hover:bg-zinc-900/60 duration-200">
     <div className="min-w-0">
-      <p className="text-sm font-semibold text-slate-800">{label}</p>
-      <p className="mt-1 text-xs text-slate-600">{meta}</p>
+      <p className="text-sm font-semibold text-zinc-150">{label}</p>
+      <p className="mt-1 text-xs text-zinc-400">{meta}</p>
     </div>
     <span
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
-        done ? "bg-primary/15 text-primary" : "bg-slate-100 text-slate-500"
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase ${
+        done 
+          ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" 
+          : "bg-zinc-800/40 text-zinc-500 border border-zinc-800"
       }`}
     >
-      {done ? <CheckIcon className="h-3.5 w-3.5" /> : null}
+      {done ? <Check className="h-3 w-3" /> : null}
       {done ? "Done" : "Pending"}
     </span>
   </div>
@@ -120,8 +133,6 @@ const Dashboard = () => {
 
   const planWeeks = useMemo(() => groupPlanWeeks(plan), [plan]);
   const activeWeek = useMemo(() => getDefaultActiveWeek(plan), [plan]);
-  // The week the user is currently viewing in Activity Overview - defaults to
-  // today's week, but can be changed with the week selector below.
   const viewedWeek = selectedWeek && planWeeks.some((week) => week.weekNumber === selectedWeek)
     ? selectedWeek
     : activeWeek;
@@ -172,18 +183,33 @@ const Dashboard = () => {
   }, [currentWeekDays, user, weeklyActivity]);
 
   const weeklyGoalRing = {
-    background: `conic-gradient(#69C978 ${weeklyGoalPct}%, #3A3A3C ${weeklyGoalPct}% 100%)`,
+    background: `conic-gradient(#3B82F6 ${weeklyGoalPct}%, #27272A ${weeklyGoalPct}% 100%)`,
   };
 
   const greetingHour = new Date().getHours();
   const greeting =
     greetingHour < 12 ? "morning" : greetingHour < 18 ? "afternoon" : "evening";
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.05
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
+  };
+
   if (loading) {
     return (
       <DashboardLayout>
-        <div className="flex flex-1 items-center justify-center">
-          <div className="card-light px-6 py-5 text-sm font-medium text-slate-600">
+        <div className="flex flex-1 items-center justify-center min-h-[60vh]">
+          <div className="card-light px-6 py-5 text-sm font-semibold text-zinc-400 border border-zinc-800 bg-zinc-900/30 backdrop-blur-md">
             Loading your dashboard...
           </div>
         </div>
@@ -198,168 +224,191 @@ const Dashboard = () => {
         subtitle="Here is your fitness and nutrition overview."
       />
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard
-          icon={<FlameIcon />}
-          iconTone="bg-primary/15 text-primary"
-          label="Calories Today"
-          value={todayPlanDay ? `${todayPlanDay.totalCalories} kcal` : "-"}
-          helper={todayPlanDay?.dateKey ? `For ${formatDateLabel(todayPlanDay.dateKey)}` : "Generate a plan to see this"}
-        />
-        <MetricCard
-          icon={<ProteinIcon />}
-          iconTone="bg-primary/15 text-primary"
-          label="Protein Today"
-          value={todayPlanDay ? `${todayPlanDay.totalProtein} g` : "-"}
-          helper="Pulled from your active meal plan"
-        />
-        <MetricCard
-          icon={<WaterIcon />}
-          iconTone="bg-primary/15 text-primary"
-          label="Water Intake"
-          value={`${todayWater.toFixed(1)} L`}
-          helper="Daily hydration target: 2.5 L"
-        />
-        <MetricCard
-          icon={<StreakIcon />}
-          iconTone="bg-primary/15 text-primary"
-          label="Current Streak"
-          value={`${streak} day${streak === 1 ? "" : "s"}`}
-          helper="Consecutive logged workout days"
-        />
-      </div>
+      <motion.div 
+        variants={containerVariants}
+        initial="hidden"
+        animate="show"
+        className="mt-8 space-y-6"
+      >
+        {/* Metric Cards Grid */}
+        <motion.div variants={itemVariants} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <MetricCard
+            icon={Flame}
+            iconTone="bg-blue-500/10 text-blue-400"
+            label="Calories Today"
+            value={todayPlanDay ? `${todayPlanDay.totalCalories} kcal` : "-"}
+            helper={todayPlanDay?.dateKey ? `For ${formatDateLabel(todayPlanDay.dateKey)}` : "Generate a plan to see this"}
+          />
+          <MetricCard
+            icon={Dumbbell}
+            iconTone="bg-emerald-500/10 text-emerald-450"
+            label="Protein Today"
+            value={todayPlanDay ? `${todayPlanDay.totalProtein} g` : "-"}
+            helper="Pulled from your active meal plan"
+          />
+          <MetricCard
+            icon={Droplets}
+            iconTone="bg-blue-500/10 text-blue-450"
+            label="Water Intake"
+            value={`${todayWater.toFixed(1)} L`}
+            helper="Daily hydration target: 2.5 L"
+          />
+          <MetricCard
+            icon={Zap}
+            iconTone="bg-amber-500/10 text-amber-400"
+            label="Current Streak"
+            value={`${streak} day${streak === 1 ? "" : "s"}`}
+            helper="Consecutive logged workout days"
+          />
+        </motion.div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(320px,0.9fr)]">
-        <section className="app-grid-panel">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <h2 className="app-section-title">Activity Overview</h2>
-              <p className="app-section-subtitle">
-                {plan ? `Week ${viewedWeek} of your active plan` : "Generate a plan to populate weekly activity"}
-              </p>
-            </div>
-            {planWeeks.length > 1 ? (
-              <div className="flex items-center gap-1 rounded-2xl bg-slate-50 p-1">
-                {planWeeks.map((week) => (
-                  <button
-                    key={week.weekNumber}
-                    type="button"
-                    onClick={() => setSelectedWeek(week.weekNumber)}
-                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] transition ${
-                      viewedWeek === week.weekNumber
-                        ? "bg-primary text-slate-950"
-                        : "text-slate-500 hover:text-slate-800"
-                    }`}
-                  >
-                    Wk {week.weekNumber}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <span className="rounded-2xl bg-slate-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">
-                {plan ? `Week ${viewedWeek}` : "No plan"}
-              </span>
-            )}
-          </div>
-
-          <div className="mt-8 grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-center">
-            <div className="flex flex-col items-center text-center">
-              <div className="flex h-40 w-40 items-center justify-center rounded-full p-3" style={weeklyGoalRing}>
-                <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-white">
-                  <span className="text-4xl font-semibold tracking-tight text-slate-950">
-                    {weeklyGoalPct}%
-                  </span>
-                  <span className="mt-1 text-sm font-medium text-slate-600">Weekly Goal</span>
-                </div>
-              </div>
-              <p className="mt-4 text-sm font-semibold text-slate-800">
-                {weeklyGoalPct >= 100 ? "Target met" : "Keep your momentum going"}
-              </p>
-            </div>
-
-            <div className="h-[240px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={weeklyActivity} barGap={18}>
-                  <CartesianGrid stroke="#48484A" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="day" stroke="#AEAEB2" fontSize={12} axisLine={false} tickLine={false} />
-                  <YAxis hide domain={[0, 1]} />
-                  <Tooltip
-                    cursor={{ fill: "rgba(105, 201, 120, 0.08)" }}
-                    contentStyle={{
-                      background: "#2C2C2E",
-                      border: "1px solid #48484A",
-                      borderRadius: 18,
-                    }}
-                    formatter={(value, _name, context) => [value ? "Workout completed" : "No workout logged", context?.payload?.dateLabel || ""]}
-                  />
-                  <Bar dataKey="completed" fill="#69C978" radius={[10, 10, 0, 0]} maxBarSize={42} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-        </section>
-
-        <div className="space-y-6">
-          <section className="app-grid-panel">
-            <div className="flex items-center justify-between gap-3">
+        {/* Activity & Reminders Panel */}
+        <motion.div variants={itemVariants} className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(320px,0.9fr)]">
+          <section className="app-grid-panel border border-zinc-800 bg-zinc-900/10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="app-section-title">Today&apos;s Reminders</h2>
-                <p className="app-section-subtitle">Quick checks for your current plan</p>
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-blue-400" />
+                  <h2 className="app-section-title">Activity Overview</h2>
+                </div>
+                <p className="app-section-subtitle">
+                  {plan ? `Week ${viewedWeek} of your active plan` : "Generate a plan to populate weekly activity"}
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={() => navigate("/stats")}
-                className="text-sm font-semibold text-primary transition hover:text-primary-dark"
-              >
-                Log today
-              </button>
+              {planWeeks.length > 1 ? (
+                <div className="flex items-center gap-1 rounded-xl bg-zinc-900/60 p-1 border border-zinc-800 self-start sm:self-auto">
+                  {planWeeks.map((week) => (
+                    <button
+                      key={week.weekNumber}
+                      type="button"
+                      onClick={() => setSelectedWeek(week.weekNumber)}
+                      className={`rounded-lg px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider transition duration-150 ${
+                        viewedWeek === week.weekNumber
+                          ? "bg-blue-600 text-white shadow-sm"
+                          : "text-zinc-400 hover:text-white"
+                      }`}
+                    >
+                      Wk {week.weekNumber}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <span className="rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  {plan ? `Week ${viewedWeek}` : "No plan"}
+                </span>
+              )}
             </div>
 
-            <div className="mt-5 space-y-3">
-              <ReminderRow
-                label="Drink water"
-                meta={`${todayWater.toFixed(1)} L of 2.5 L goal`}
-                done={todayWater >= 2.5}
-              />
-              <ReminderRow
-                label="Complete today&apos;s workout"
-                meta={todayPlanDay?.isRestDay ? "Rest day on the plan" : "Workout status from your daily log"}
-                done={Boolean(todaySummary?.workoutCompleted) || Boolean(todayPlanDay?.isRestDay)}
-              />
-              <ReminderRow
-                label="Log today&apos;s meals"
-                meta="Meal adherence from your daily log"
-                done={Boolean(todaySummary?.mealsFollowed)}
-              />
+            <div className="mt-8 grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-center">
+              <div className="flex flex-col items-center text-center">
+                <div className="flex h-36 w-36 items-center justify-center rounded-full p-2.5 relative" style={weeklyGoalRing}>
+                  <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#18181b]">
+                    <span className="text-3xl font-extrabold tracking-tight text-white">
+                      {weeklyGoalPct}%
+                    </span>
+                    <span className="text-[10px] font-bold text-zinc-450 uppercase tracking-widest mt-0.5">Goal</span>
+                  </div>
+                </div>
+                <p className="mt-4 text-xs font-semibold text-zinc-300">
+                  {weeklyGoalPct >= 100 ? "Weekly Target Met! 🎉" : "Keep pushing toward your target"}
+                </p>
+              </div>
+
+              <div className="h-[220px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={weeklyActivity} barGap={12}>
+                    <defs>
+                      <linearGradient id="colorCompleted" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.9}/>
+                        <stop offset="95%" stopColor="#2563EB" stopOpacity={0.4}/>
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid stroke="#27272A" strokeDasharray="3 3" vertical={false} />
+                    <XAxis dataKey="day" stroke="#71717A" fontSize={11} axisLine={false} tickLine={false} />
+                    <YAxis hide domain={[0, 1]} />
+                    <Tooltip
+                      cursor={{ fill: "rgba(255, 255, 255, 0.03)" }}
+                      contentStyle={{
+                        background: "#18181B",
+                        border: "1px solid #27272A",
+                        borderRadius: 12,
+                        color: "#F4F4F5",
+                      }}
+                      itemStyle={{ color: "#3B82F6" }}
+                      labelStyle={{ color: "#A1A1AA", fontWeight: "bold" }}
+                      formatter={(value, _name, context) => [value ? "Workout completed" : "No workout logged", context?.payload?.dateLabel || ""]}
+                    />
+                    <Bar dataKey="completed" fill="url(#colorCompleted)" radius={[6, 6, 0, 0]} maxBarSize={32} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
           </section>
-        </div>
-      </div>
 
-      <section className="mt-6 rounded-[23px] bg-slate-950 px-6 py-5 text-white shadow-shell">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[0.26em] text-slate-400">
-              Daily Motivation
-            </p>
-            <p className="mt-2 text-lg font-medium">
-              Discipline today. Strength tomorrow.
-            </p>
+          <div className="space-y-6">
+            <section className="app-grid-panel border border-zinc-800 bg-zinc-900/10">
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 className="app-section-title">Today&apos;s Reminders</h2>
+                  <p className="app-section-subtitle">Quick checks for your current plan</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate("/stats")}
+                  className="text-xs font-bold text-blue-400 hover:text-blue-300 transition duration-150 uppercase tracking-wider"
+                >
+                  Log today
+                </button>
+              </div>
+
+              <div className="space-y-3">
+                <ReminderRow
+                  label="Drink water"
+                  meta={`${todayWater.toFixed(1)} L of 2.5 L goal`}
+                  done={todayWater >= 2.5}
+                />
+                <ReminderRow
+                  label="Complete today&apos;s workout"
+                  meta={todayPlanDay?.isRestDay ? "Rest day on the plan" : "Workout status from your daily log"}
+                  done={Boolean(todaySummary?.workoutCompleted) || Boolean(todayPlanDay?.isRestDay)}
+                />
+                <ReminderRow
+                  label="Log today&apos;s meals"
+                  meta="Meal adherence from your daily log"
+                  done={Boolean(todaySummary?.mealsFollowed)}
+                />
+              </div>
+            </section>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate("/meal-plan")}
-            className="inline-flex items-center justify-center rounded-2xl bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/15"
-          >
-            Review plan
-          </button>
-        </div>
-      </section>
+        </motion.div>
+
+        {/* Daily Motivation Footer Banner */}
+        <motion.section 
+          variants={itemVariants}
+          className="rounded-2xl border border-zinc-800 bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 px-6 py-5 text-white shadow-lg relative overflow-hidden"
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-transparent to-emerald-500/5 pointer-events-none" />
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between relative z-10">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-450">
+                Daily Motivation
+              </p>
+              <p className="mt-1 text-base font-semibold text-zinc-200">
+                Discipline today. Strength tomorrow.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate("/meal-plan")}
+              className="inline-flex items-center justify-center rounded-xl bg-zinc-800 border border-zinc-700 px-5 py-2.5 text-xs font-bold text-zinc-200 transition hover:bg-zinc-700/80 hover:text-white duration-150"
+            >
+              Review plan
+            </button>
+          </div>
+        </motion.section>
+      </motion.div>
     </DashboardLayout>
   );
 };
 
 export default Dashboard;
-
-
-
